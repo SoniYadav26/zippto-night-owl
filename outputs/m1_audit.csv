@@ -1,0 +1,5 @@
+issue,before_rows,after_rows,affected_or_removed,fix
+exact_duplicates,340249,339116,1133,drop_duplicates() across all columns
+city_spellings,339116,339116,102281,mapped Bombay/mumbai/BLR/Bangalore/bengaluru/Hyd/Gurgaon to canonical cities
+test_orders,339116,338205,911,dropped rows where is_test == True
+refund_and_status_filter,338205,319394,18811,kept DELIVERED for order analysis; isolated REFUNDED/CANCELLED & negative rows from order counts

@@ -1,0 +1,13 @@
+Q,Metric,Answer,Query_or_Logic
+Q1,Delivered orders (16w),"319,394",df[df['status']=='DELIVERED'].shape[0]
+Q2,Net GMV by city (ranked),"Bengaluru: ₹33,019,982 | Mumbai: ₹29,967,465 | Gurugram: ₹17,494,293 | Hyderabad: ₹17,265,186",groupby('city_clean')['net_gmv'].sum().sort_values(ascending=False)
+Q3,Night order share (%),16.89%,econ['is_night'].mean() * 100
+Q4,AOV (Day / Night),Day ₹575.36 / Night ₹475.10,groupby('is_night')['gmv'].mean()
+Q5,On-time % (Day / Night),Day 66.57% / Night 80.30%,(delivered_minutes <= promised_minutes).groupby(is_night).mean()*100
+Q6,CM/order (Day / Night),Day ₹97.19 / Night ₹-20.99,groupby('is_night')['contribution_margin'].mean()
+Q7,Most negative night CM city,Hyderabad (₹-51.38),econ[is_night].groupby('city_clean')['contribution_margin'].mean().idxmin()
+Q8,Night repeat rate (2+),85.72%,(night_cust_orders >= 2).mean() * 100
+Q9,Refund rate (Day / Night),Day 0.00% / Night 0.00%,refund_gmv.sum() / gmv.sum() * 100 by is_night
+Q10,Duplicate rows removed,"1,133",orders_raw.duplicated().sum()
+Q11,Raw rows in UTC/offset,"102,224",created_at str.endswith('Z') or offset regex
+Q12,Night orders/user & lift,Free 0.7467 vs Ctrl 0.6501 (+14.85%),exp.groupby('group_clean')['night_orders'].mean()

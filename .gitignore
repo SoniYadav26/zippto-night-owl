@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.csv
+!outputs/m1_audit.csv
+!outputs/m3_answers_table.csv
+!outputs/m4_weekly_experiment.csv
